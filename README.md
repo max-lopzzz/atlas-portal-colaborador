@@ -23,7 +23,16 @@ ATLAS le permite a cualquier colaborador de la empresa —desde un mismo hub 2D 
 - **Duración:** 10 semanas, 5 sprints
 - **Confidencialidad:** parte del contenido (reglas de negocio, entrevistas, encuestas a personal real) se comparte bajo NDA — ver [`LICENSE`](./LICENSE)
 
-## Estructura del repositorio
+## Repositorios del proyecto
+
+El proyecto está dividido en **dos repositorios separados**, ambos privados:
+
+| Repo | Contenido |
+|---|---|
+| [`atlas-portal-colaborador`](https://github.com/max-lopzzz/atlas-portal-colaborador) | Este repo — proyecto Unity, documentación (propuesta, plan, GDD, motor de gamificación), backlog |
+| [`atlas-prototipo-web`](https://github.com/max-lopzzz/atlas-prototipo-web) | Prototipo web de referencia de UX (`prototipo_atlas_fusion.html`), entregado para el checkpoint del jueves 27 |
+
+## Estructura de este repositorio (`atlas-portal-colaborador`)
 
 ```
 /docs
@@ -34,9 +43,6 @@ ATLAS le permite a cualquier colaborador de la empresa —desde un mismo hub 2D 
   encuesta_validacion_empleados.docx  # Encuesta de validación + resultados
 /backlog
   top-down-studios_actualizado.xlsx   # Backlog (formato Trello/Jira), asignado por persona
-/prototipo-web
-  prototipo_atlas_fusion.html         # Prototipo web del hub (referencia de UX)
-  README.md                           # Documentación específica del prototipo
 /unity
   (proyecto de Unity — WebGL)
 ```
@@ -45,7 +51,7 @@ ATLAS le permite a cualquier colaborador de la empresa —desde un mismo hub 2D 
 
 ## Prototipo web
 
-El prototipo (`/prototipo-web/prototipo_atlas_fusion.html`) es un solo archivo HTML autocontenido que sirve como referencia de UX de las 15 estaciones del Kiosco, antes de construir la versión final en Unity. Ábrelo directo en el navegador — no requiere instalación. Detalles completos en su propio README.
+El prototipo vive en su propio repositorio, [`atlas-prototipo-web`](https://github.com/max-lopzzz/atlas-prototipo-web) — un solo archivo HTML autocontenido que sirve como referencia de UX de las 15 estaciones del Kiosco, antes de construir la versión final en Unity. Ábrelo directo en el navegador — no requiere instalación. Detalles completos en el README de ese repo.
 
 ## Proyecto Unity
 
