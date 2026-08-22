@@ -1,0 +1,33 @@
+Copyright (c) 2026 Top-Down Studios (Andrea, Gregor, Maximiliano, Oscar, Ximena)
+
+Todos los derechos reservados.
+
+Este repositorio contiene el trabajo desarrollado para el proyecto académico
+"ATLAS — Portal del Colaborador", realizado en el Tecnológico de Monterrey
+con el socio formador PeopleTech / Eslabón Systems (Módulo Kiosco).
+
+Parte del contenido de este repositorio (especificaciones de reglas de
+negocio, resultados de entrevistas y encuestas con personal real, y otros
+materiales proporcionados por el socio formador) fue compartido bajo un
+Acuerdo de Confidencialidad (NDA) firmado entre el equipo y el socio
+formador. En consecuencia:
+
+  1. Este repositorio debe permanecer PRIVADO mientras dure el proyecto y
+     mientras el NDA esté vigente. No debe hacerse público, forkearse a
+     una cuenta personal fuera del equipo, ni compartirse su contenido
+     con terceros sin autorización expresa del socio formador y del
+     profesor titular del curso.
+  2. No se otorga ningún permiso de uso, copia, modificación,
+     distribución o sublicenciamiento del código, los documentos ni los
+     datos contenidos en este repositorio a personas ajenas al equipo,
+     al socio formador o a la institución académica correspondiente.
+  3. Los datos de empleados, nómina, y demás información de negocio
+     incluidos en este repositorio son simulados/dummy, salvo que se
+     indique explícitamente lo contrario en el documento correspondiente.
+  4. Al finalizar el curso, el uso posterior del código y los documentos
+     (por ejemplo, para portafolio personal) debe consultarse primero con
+     el socio formador, dado el NDA vigente.
+
+No se utiliza una licencia de código abierto (MIT, Apache, GPL, etc.)
+para este repositorio, precisamente porque esas licencias otorgan
+permisos de redistribución incompatibles con el NDA firmado.
