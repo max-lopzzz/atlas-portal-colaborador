@@ -157,7 +157,36 @@ Valores de puntos ya probados en el prototipo web; ajustables, pero úsenlos com
 
 **Para Ximena (API):** al menos 3 endpoints nuevos: `POST /puntos` (registrar transacción), `GET /puntos/saldo/:employeeId`, `POST /recompensas/canjear`. El resto (insignias, rachas, misiones) puede vivir detrás de un solo `GET /gamificacion/:employeeId` que regrese todo junto para simplificar el primer corte.
 
-## 7. Preguntas abiertas
+## 7. Vista resumen por usuario (`gamificacion_usuario_resumen`)
+
+Aparte del ledger crudo de la sección 2, conviene tener una vista derivada por usuario que junte el estado actual de las 4 mecánicas en una sola fila — es lo que Oscar necesita traer con **una sola llamada** para pintar el HUD, y le sirve a Gregor como forma concreta de probar sus tablas con datos de ejemplo.
+
+| Campo | Tipo | De dónde sale |
+|---|---|---|
+| employeeId | string | PK |
+| nombre | string | `usuarios` |
+| saldoPuntos | int | `SUM(puntos_transaccion.cantidad)` |
+| insigniasObtenidas | int | `COUNT(insignia_obtenida)` |
+| ultimaInsignia | string | Insignia más reciente por `fechaObtenida` |
+| rachaActivaTipo | string | Racha con `diasConsecutivos > 0` más larga (si hay varias activas) |
+| rachaActivaDias | int | |
+| misionesCompletadas | int | `COUNT(mision_progreso WHERE completada)` |
+| misionesEnProgreso | int | `COUNT(mision_progreso WHERE NOT completada AND progresoActual > 0)` |
+
+**No es una tabla que se escribe directo** — se recalcula (o se cachea como vista materializada) a partir de las tablas base de la sección 2. Escribir aquí sin pasar por `puntos_transaccion`, `insignia_obtenida`, etc. rompe la trazabilidad del ledger.
+
+### Datos de ejemplo (para que Gregor pruebe la vista)
+
+| employeeId | nombre | saldoPuntos | insigniasObtenidas | ultimaInsignia | rachaActivaTipo | rachaActivaDias | misionesCompletadas | misionesEnProgreso |
+|---|---|---|---|---|---|---|---|---|
+| u001 | Ana García | 145 | 3 | Constancia | clock_in_diario | 12 | 4 | 1 |
+| u002 | Luis Torres | 60 | 1 | Al día | — | 0 | 1 | 2 |
+| u003 | Sofía Ramírez | 210 | 4 | Aprendiz dedicadx | encuesta_semanal | 6 | 6 | 0 |
+| u004 | Diego Herrera | 15 | 0 | — | — | 0 | 0 | 1 |
+
+`u004` queda a propósito con casi todo en cero: es el caso de un colaborador recién ingresado, útil para probar que la vista no truene con valores nulos/vacíos (sin insignias, sin racha activa, sin misiones completadas).
+
+## 8. Preguntas abiertas
 
 - ¿Las insignias y misiones son iguales para toda la empresa o configurables por RH (como la paleta de colores)? Por ahora se asume catálogo fijo para el PoC.
 - ¿Se necesita un límite de puntos ganables por día para evitar que alguien "farmee" leyendo y desleyendo avisos? Sugerido: sí, pero queda fuera del alcance del PoC — anotarlo como mejora futura.
